@@ -85,3 +85,20 @@ def test_id_duplicado_e_recusado(tmp_path):
         (tmp_path / nome / "modulo.yml").write_text("id: x\n", encoding="utf-8")
     with pytest.raises(ValueError, match="duplicado"):
         carregar_modulos(tmp_path)
+
+
+SPEC = Path(__file__).resolve().parent.parent / "docs" / "superpowers" / "specs" / "2026-11-19-brain-kit-design.md"
+
+
+def test_spec_exemplo_de_modulo_igual_ao_real():
+    import re
+    secao5 = SPEC.read_text(encoding="utf-8").split("## 5. Contrato de módulo", 1)[1].split("\n## 6.", 1)[0]
+    exemplo = yaml.safe_load(re.search(r"```yaml\n(.*?)```", secao5, re.S).group(1))
+    real = yaml.safe_load((SPEC.parents[3] / "modulos" / "teses" / "modulo.yml").read_text(encoding="utf-8"))
+    assert exemplo == real
+
+
+def test_spec_lista_todos_os_testes():
+    secao41 = SPEC.read_text(encoding="utf-8").split("### 4.1", 1)[1].split("### 4.2", 1)[0]
+    for t in sorted(Path(__file__).resolve().parent.glob("*.py")):
+        assert t.name in secao41, t.name
