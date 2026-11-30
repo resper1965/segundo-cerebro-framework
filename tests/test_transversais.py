@@ -28,3 +28,9 @@ def test_ofertas_sem_preco(tmp_path):
 def test_onboarding_comece_aqui(tmp_path):
     c = gerar(tmp_path / "c", modulos=["onboarding"])
     assert "[[_maps/index]]" in (c / "19-onboarding" / "comece-aqui.md").read_text(encoding="utf-8")
+
+
+def test_template_reuniao_tem_linha_do_tempo(tmp_path):
+    c = gerar(tmp_path / "c", modulos=["reunioes"])
+    tpl = (c / "_system" / "templates" / "template-reuniao.md").read_text(encoding="utf-8")
+    assert tpl.endswith("\n---\n\n## Linha do tempo\n- {{date}} — reunião registrada\n")

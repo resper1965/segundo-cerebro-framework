@@ -11,7 +11,7 @@ description: Conduz a implantação de um cérebro brain-kit fase a fase (F0–F
 
 ## Comandos
 - **status** — fase atual, etapas bloqueadas (com motivo) e próxima etapa.
-- **proxima** — executa a próxima etapa pendente cujas dependências estejam `feita`.
+- **proxima** — executa a próxima etapa pendente na ordem do roteiro; só avance de fase quando todas as etapas da fase anterior estiverem `feita` e o gate de fase (se houver) aprovado.
 - **etapa <id>** — executa a etapa indicada (ex.: `etapa F2.3`).
 - **relatorio** — resumo de progresso para enviar ao cliente.
 - **perguntas-ouro** — aciona a skill `perguntas-ouro`.
@@ -25,7 +25,7 @@ description: Conduz a implantação de um cérebro brain-kit fase a fase (F0–F
 ## Ciclo de cada etapa
 1. Marque a etapa como `em_andamento` em `_implantacao/status.md`.
 2. Conforme `quem`:
-   - `agente`: execute, grave a `saida`, verifique o `pronto_quando` (rode `python3 _system/ferramentas/brain_check.py .` quando aplicável; na F2.6 confira também as verificações dos módulos listadas em `_system/AGENTS.md`).
+   - `agente`: execute, grave a `saida`, verifique o `pronto_quando` (rode `python3 _system/ferramentas/brain_check.py .` quando aplicável; na F2.6 e no painel de saúde use `--estrito`, que trata `hot.md` vencido como erro; na F2.6 confira também as verificações dos módulos listadas em `_system/AGENTS.md`).
    - `consultor`: gere o checklist e o material da etapa; aguarde confirmação.
    - `cliente`: prepare o material (pauta, lista para revisar, formulário); aguarde.
 3. Se `gate: true`: **pare**. Apresente o que foi feito, o que muda e a evidência. Só avance com aprovação explícita nesta conversa; registre em `_maps/decisoes.md` (data, etapa, quem aprovou, evidência).
