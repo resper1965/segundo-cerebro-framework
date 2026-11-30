@@ -11,7 +11,7 @@ description: Conduz a implantação de um cérebro brain-kit fase a fase (F0–F
 
 ## Comandos
 - **status** — fase atual, etapas bloqueadas (com motivo) e próxima etapa.
-- **proxima** — executa a próxima etapa pendente cujas dependências estejam `feita`.
+- **proxima** — executa a próxima etapa pendente na ordem do roteiro; só avance de fase quando todas as etapas da fase anterior estiverem `feita` e o gate de fase (se houver) aprovado.
 - **etapa <id>** — executa a etapa indicada (ex.: `etapa F2.3`).
 - **relatorio** — resumo de progresso para enviar ao cliente.
 - **perguntas-ouro** — aciona a skill `perguntas-ouro`.

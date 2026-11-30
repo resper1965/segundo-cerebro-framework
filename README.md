@@ -8,6 +8,10 @@ Python 3.11+, git e as dependências de `requirements-dev.txt`.
 ```bash
 pip install -r requirements-dev.txt
 copier copy --trust <url-ou-caminho-do-kit> ~/cerebros/cliente-x
+cd ~/cerebros/cliente-x
+git init
+pip install pre-commit
+pre-commit install   # ativa os hooks: gitleaks + brain-check
 ```
 O questionário pede nome, vertical (pessoal, empresa, jurídico, personalizada), módulos, responsável e se inclui o preset do Obsidian. Dependências de módulos entram automaticamente.
 
