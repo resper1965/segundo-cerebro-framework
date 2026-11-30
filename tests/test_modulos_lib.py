@@ -77,3 +77,11 @@ def test_carregar_fases_mescla_etapas_de_modulo(tmp_path):
     mods = [{"id": "teses", "implantacao": [{"id": "M-teses.1", "fase": 2, "titulo": "x", "quem": "agente", "gate": True}]}]
     fases = carregar_fases(arq, mods)
     assert [e["id"] for e in fases[0]["etapas"]] == ["F2.1", "M-teses.1"]
+
+
+def test_id_duplicado_e_recusado(tmp_path):
+    for nome in ("a", "b"):
+        (tmp_path / nome).mkdir()
+        (tmp_path / nome / "modulo.yml").write_text("id: x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicado"):
+        carregar_modulos(tmp_path)

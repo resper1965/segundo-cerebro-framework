@@ -16,6 +16,12 @@ description: Conduz a implantação de um cérebro brain-kit fase a fase (F0–F
 - **relatorio** — resumo de progresso para enviar ao cliente.
 - **perguntas-ouro** — aciona a skill `perguntas-ouro`.
 
+## Depois de um `copier update`
+`_implantacao/status.md` e `_maps/fontes.md` são do cliente e não são sobrescritos. Reconcilie à mão, sem apagar nada:
+1. Para cada etapa de `_implantacao/roteiro.md` sem linha em `status.md`, acrescente a linha com estado `pendente`; mantenha os estados existentes.
+2. Para cada fonte dos módulos ativos (veja `_system/AGENTS.md`) sem linha em `_maps/fontes.md`, proponha a linha e grave com aprovação; mantenha as linhas do cliente.
+3. Rode `python3 _system/ferramentas/brain_check.py .` e commit: `implantacao: reconciliação pós-update`.
+
 ## Ciclo de cada etapa
 1. Marque a etapa como `em_andamento` em `_implantacao/status.md`.
 2. Conforme `quem`:

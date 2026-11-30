@@ -20,7 +20,10 @@ def carregar_modulos(pasta: Path) -> dict[str, dict]:
     modulos: dict[str, dict] = {}
     for arquivo in sorted(Path(pasta).glob("*/modulo.yml")):
         dados = yaml.safe_load(arquivo.read_text(encoding="utf-8")) or {}
-        modulos[dados.get("id", arquivo.parent.name)] = dados
+        mid = dados.get("id", arquivo.parent.name)
+        if mid in modulos:
+            raise ValueError(f"id de módulo duplicado: {mid} ({arquivo.parent.name})")
+        modulos[mid] = dados
     return modulos
 
 
