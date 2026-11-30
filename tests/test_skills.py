@@ -35,3 +35,9 @@ def test_aplicar_marca_so_com_design_system(tmp_path, cerebro):
     assert not (cerebro / "_system" / "skills" / "aplicar-marca").exists()
     com = gerar(tmp_path / "ds", modulos=["design-system"])
     assert (com / "_system" / "skills" / "aplicar-marca" / "SKILL.md").exists()
+
+
+def test_skills_citam_brain_check_estrito(cerebro):
+    skills = cerebro / "_system" / "skills"
+    assert "brain_check.py . --estrito" in (skills / "curar-hot" / "SKILL.md").read_text(encoding="utf-8")
+    assert "--estrito" in (skills / "implantar-cerebro" / "SKILL.md").read_text(encoding="utf-8")

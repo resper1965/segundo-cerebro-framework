@@ -17,6 +17,13 @@ def test_nucleo_tem_seis_fases_com_ids_unicos():
             assert {"titulo", "gate", "saida", "pronto_quando"} <= set(e)
 
 
+def test_brain_check_estrito_na_f26_e_no_painel():
+    fases = yaml.safe_load((KIT / "fases" / "nucleo.yml").read_text(encoding="utf-8"))
+    etapas = {e["id"]: e for f in fases for e in f["etapas"]}
+    assert "--estrito" in etapas["F2.6"]["titulo"] and "--estrito" in etapas["F2.6"]["pronto_quando"]
+    assert "--estrito" in etapas["F5.2"]["titulo"]
+
+
 def test_roteiro_e_status_gerados(tmp_path):
     c = gerar(tmp_path / "c")
     roteiro = (c / "_implantacao" / "roteiro.md").read_text(encoding="utf-8")
