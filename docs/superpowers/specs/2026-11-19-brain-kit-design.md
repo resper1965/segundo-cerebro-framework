@@ -189,12 +189,12 @@ gate: true
 
 | Fase | Objetivo | Pronto quando | Gate |
 |---|---|---|---|
-| F0 Preparação | Conta Cloudflare, Access, repo no Artifacts, backup no R2, decisão de soberania registrada | Repo acessível só via Access; primeiro bundle no R2 | sim |
+| F0 Preparação | Conta Cloudflare, Access, repo no Artifacts, backup no R2, decisão de soberania registrada, hooks ativos (gitleaks + brain-check) | Repo acessível só via Access; primeiro bundle no R2 | sim |
 | F1 Diagnóstico | Entrevistas, inventário de fontes, glossário inicial, perguntas-ouro, vertical e módulos | `diagnostico.md` aprovado; módulos fechados | sim (cliente) |
 | F2 Estrutura e semeadura | Gerar com Copier; RESOLVER, index, mapas, `fontes.md`, pessoas-chave, primeiro `hot.md`; semear itens dos módulos | brain-check verde; todo mapa com conteúdo real | sim |
 | F3 Conexão | Acervo no R2; AI Search indexando cérebro + acervo; Worker MCP atrás do Access | ≥ 8/10 perguntas-ouro corretas e com fonte | sim |
 | F4 Operação assistida | Rotinas ligadas; cliente operando acompanhado | 2 revisões semanais pelo cliente; inbox zerada; `hot.md` ≤ 7 dias | não |
-| F5 Entrega | Runbook; painel de saúde; cadência de `copier update` | Aceite formal registrado | sim |
+| F5 Entrega | Runbook; painel de saúde (`brain-check --estrito`); cadência de `copier update`; perguntas-ouro de novo antes do aceite | ≥ 8/10 perguntas-ouro com fonte e aceite formal registrado | sim |
 
 **Regras:** gate é parada obrigatória com aprovação registrada em `decisoes.md` (quem, quando, evidência); perguntas-ouro (10, escritas pelo cliente na F1) são reexecutadas na F3, na F5 e mensalmente; etapa bloqueada vai para o `hot.md`.
 
